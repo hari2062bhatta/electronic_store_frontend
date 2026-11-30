@@ -23,7 +23,7 @@ const Login = () => {
       console.log(response); 
       if (response.data.success) { 
         toast.success("User logged in successfully");
-        navigate("/dashboard"); // Optional: redirect on success
+        navigate("/"); // Optional: redirect on success
         return;
       } else { 
         return toast.error("Login failed"); 
