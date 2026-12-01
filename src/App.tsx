@@ -17,7 +17,7 @@ const App=()=>{
   return <div>
     <Toaster/>
       <Top/>
-      <Navbar/>
+      <div className="sticky top-0 z-50 w-full bg-white shadow-sm"  ><Navbar/></div>
     <Routes>
   
     <Route path="/" element={<Home/>}/> 

@@ -1,59 +1,15 @@
 
-import { useEffect, useState } from "react";
-import type { CartApiDeleteResponse, CartApiResponse, ICart } from "../types/product.types";
-import Api from "../config/api";
-import toast from "react-hot-toast"
+import { useContext, useEffect, useState } from "react";
+import { cartContext } from "../context/CartProvider";
 const Cart = () => {
-  const [carts, setCarts] = useState<ICart[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    getCarts();
-  }, []);
+  
+   const {removeCart,carts,updateQty}=useContext(cartContext)!
+ 
 
-  const getCarts = async () => {
-    try {
-      const response = await Api.get<CartApiResponse>("/api/cart/viewcart");
-      setCarts(response.data.data);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-  const removeCart=async(_id:string)=>{
-    try{
-      const response=await Api.delete<CartApiDeleteResponse>(`/api/cart/removecart/${_id}`)
-      console.log(response)
-        if(response){
-            toast.success("remove cart successfully")
-            getCarts()
-        }
-        else{
-          toast.error("some error ")
-          getCarts()
-        }
+  
 
-    }
-    catch(err){
-        console.log(err)
-
-    }
-  }
-  const updateQty=async(id:string,type:string)=>{
-      try{
-          const response=await Api.put(`api/cart/updatecart/${id}/${type}`)
-          getCarts()
-      }
-      catch(err:any){
-        if(err.response.data.message==="stockfull"){
-          toast.error("stock full ")
-          getCarts()
-        }
-      }
-  }
-
-  if (loading) return <p className="p-4 text-sm">Loading cart...</p>;
+  // if (loading) return <p className="p-4 text-sm">Loading cart...</p>;
 
   return (
     <div className="min-h-screen bg-gray-50 px-3 py-5 sm:px-6">

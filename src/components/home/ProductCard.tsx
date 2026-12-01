@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import type { IProduct } from "../../types/product.types";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Api from "../../config/api";
+import { cartContext } from "../../context/CartProvider";
 
 interface ProductCardProps {
   product: IProduct;
@@ -9,20 +10,12 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const [isAdded,setIsAdded]=useState(false)
+  const {addToCart}=useContext(cartContext)!
     const navigate=useNavigate()
   const discountedPrice =
     product.price - (product.price * product.discount) / 100;
 
-    const addToCart=async(id:string)=>{
-      try{
-        console.log("everything okay ")
-        const response=await Api.post(`/api/cart/addcart/${id}`)
-        console.log(response)
-      }
-      catch(err){
-
-      }
-      }
+   
   return (
     <div className="w-full max-w-xs rounded-md border bg-white p-3 shadow-sm">
       <div onClick={()=>navigate(`/productdetails/${product._id}`)} className="relative flex h-40 items-center justify-center bg-gray-50">

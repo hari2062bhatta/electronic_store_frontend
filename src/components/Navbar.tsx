@@ -1,34 +1,21 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { NavLink } from "react-router";
 import { IoIosSearch } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { FaShoppingCart } from "react-icons/fa";
 import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 import { useNavigate } from "react-router";
-import type { CartApiResponse, ICart } from "../types/product.types";
-import Api from "../config/api";
+import { cartContext } from "../context/CartProvider";
+
 // import {type ICart, type CartApiResponse } from "../types/product.types";
 // import Api from "../config/api";
 const Navbar = () => {
-  useEffect(() => {
-    getCarts();
-  }, []);
 
+// const demo=useContext(cartContext)
+const { carts, number } = useContext(cartContext)!;
+const totalCarts=carts.reduce((total,cart)=>{ return total + cart.items[0].qty},0)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [carts, setCarts] = useState<ICart[] | null>([]);
-  const totalCart = carts?.reduce((total, item): number => {
-    return total + item.items[0].qty;
-  }, 0);
-
-  const getCarts = async () => {
-    try {
-      const response = await Api.get<CartApiResponse>("/api/cart/viewcart");
-
-      setCarts(response.data.data);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+ 
   const navigate = useNavigate();
   const navLinks = [
     { name: "Home", path: "/" },
@@ -38,8 +25,8 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="relative border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <nav className="relative border-b border-gray-200 bg-white  " >
+      <div  className="mx-auto  flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <NavLink
           to="/"
           className="text-xl font-bold tracking-wide text-gray-900"
@@ -94,7 +81,7 @@ const Navbar = () => {
           >
             <FaShoppingCart size={22} />
 
-            <span className="absolute -right-3 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-semibold text-white">{totalCart}</span>
+            <span className="absolute -right-3 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-semibold text-white">{totalCarts}</span>
           </NavLink>
 
           {/* Mobile Menu Button */}
