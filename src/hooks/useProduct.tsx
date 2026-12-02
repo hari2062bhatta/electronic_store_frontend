@@ -18,7 +18,7 @@ const useProduct = () => {
       const response = await api.get<ApiResponse>(
         "/api/product/view"
       );
-
+     
       setProducts(response.data.data);
       setError(false)
       setLoading(false)

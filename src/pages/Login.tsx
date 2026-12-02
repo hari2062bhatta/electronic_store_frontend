@@ -2,11 +2,12 @@ import { MdEmail } from "react-icons/md";
 import { RiLockPasswordFill } from "react-icons/ri"; 
 import { useNavigate } from "react-router-dom"; 
 import logo from "../assets/logo.jpg"; 
-import { useState } from "react"; 
+import { useContext, useState } from "react"; 
 import Api from "../config/api"; 
 import toast from "react-hot-toast"; 
-
+import { authContext } from "../context/AuthProvider";
 const Login = () => { 
+    const {getUser}=useContext(authContext)!
   const navigate = useNavigate(); 
   // Initializing with "" prevents uncontrolled input warnings
   const [email, setEmail] = useState<string>(""); 
@@ -23,6 +24,7 @@ const Login = () => {
       console.log(response); 
       if (response.data.success) { 
         toast.success("User logged in successfully");
+        getUser()
         navigate("/"); // Optional: redirect on success
         return;
       } else { 
