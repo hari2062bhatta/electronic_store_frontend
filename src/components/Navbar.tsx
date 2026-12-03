@@ -23,9 +23,12 @@ const Navbar = () => {
 
     const navLinks = [
         { name: "Home", path: "/" },
+        ...(user?.role==="admin"?[{name:"Admin",path:"/admin"},{name:"Account",path:"/account"},{name:"Manager",path:"/manager"}]:[]),
+        ...(user?.role==="account"?[{name:"Account",path:"/account"}]:[]),
+        ...(user?.role==="manager"?[{name:"Manager",path:"/manager"}]:[]),
         { name: "About", path: "/about" },
         { name: "Contact", path: "/contact" },
-        ...(!user?.email ? [{ name: "Login", path: "/login" }] : [])
+        ...(!user?.email ? [{ name: "Login", path: "/login" }] : []),
     ];
 
     const handleLogout = async () => {
@@ -83,7 +86,9 @@ const Navbar = () => {
                         <IoIosSearch size={20} className="text-gray-700" />
                     </div>
 
-                    {/* Wishlist */}
+                {
+                    user?.email &&<div className="flex gap-2 items-center mr-3">
+                            {/* Wishlist */}
                     <NavLink
                         to="/wishlist"
                         className="text-gray-700 transition-colors hover:text-red-500"
@@ -103,6 +108,8 @@ const Navbar = () => {
                             {totalCarts}
                         </span>
                     </NavLink>
+                    </div>
+                }
 
                     {/* Profile and Logout */}
                     {user?.email && (

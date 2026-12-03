@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaLaptop, FaHeadphones, FaTv } from "react-icons/fa";
+ import { FaLaptop, FaHeadphones, FaTv } from "react-icons/fa";
 import { IoWatchOutline } from "react-icons/io5";
 import { TbFreezeColumn } from "react-icons/tb";
 import { SiNextra } from "react-icons/si";

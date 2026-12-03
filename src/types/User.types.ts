@@ -4,6 +4,7 @@
     email:string,
     age:number,
     contact:string
+    role:string
 
 }
 

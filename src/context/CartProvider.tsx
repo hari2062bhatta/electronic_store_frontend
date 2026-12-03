@@ -38,7 +38,7 @@ const CartPovider = ({ children }: { children: ReactNode }) => {
         getCarts()
       }
       catch(err){
-
+        console.log(err)
       }
       }
 const removeCart=async(_id:string)=>{

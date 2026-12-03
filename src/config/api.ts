@@ -2,32 +2,35 @@
 import axios from "axios";
 
 const Api = axios.create({
-    baseURL: "http://localhost:5000",
-    withCredentials: true,
+  baseURL: "http://localhost:5000",
+  withCredentials: true,
 });
 
 Api.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-        const originalRequest = error.config;
+  (response) => response,
 
-        if (
-            error.response?.status === 401 &&
-            !originalRequest._retry &&
-            !originalRequest.url?.includes("/api/user/refreshtoken")
-        ) {
-            originalRequest._retry = true;
+  async (error) => {
+    const originalRequest = error.config;
 
-            try {
-                await Api.post("/api/user/refreshtoken");
-                return Api(originalRequest);
-            } catch (refreshError) {
-                return Promise.reject(refreshError);
-            }
-        }
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("/refreshtoken") &&
+      !originalRequest.url?.includes("/login")
+    ) {
+      originalRequest._retry = true;
 
-        return Promise.reject(error);
+      try {
+        await Api.post("/api/user/refreshtoken");
+        return Api(originalRequest);
+      } catch (refreshError) {
+        return Promise.reject(refreshError);
+      }
     }
+
+    return Promise.reject(error);
+  }
 );
 
 export default Api;

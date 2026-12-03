@@ -4,12 +4,13 @@ import type { IProduct } from "../types/product.types";
 
 const ProductDetails = () => {
   const { loading, error, products } = useProduct();
-  const { _id } = useParams();
+  const { id } = useParams();
+  console.log(products)
 
   const product: IProduct | undefined = products?.find(
-    (item) => item._id === _id
+    (item) => item._id === id
   );
-
+   console.log(product)
   if (loading) {
     return <div className="p-10 text-center">Loading product...</div>;
   }

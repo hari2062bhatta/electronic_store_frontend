@@ -1,8 +1,9 @@
 
 import { useContext, useEffect, useState } from "react";
 import { cartContext } from "../context/CartProvider";
+import { useNavigate } from "react-router";
 const Cart = () => {
-
+const navigate=useNavigate()
   
    const {removeCart,carts,updateQty}=useContext(cartContext)!
  
@@ -23,9 +24,10 @@ const Cart = () => {
                 cart.items.map((item) => (
                   <div
                     key={item._id}
-                    className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm"
+                    className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm cursor-pointer"
                   >
                     <img
+                    onClick={()=>navigate(`/productdetails/${item.product._id}`)}
                       src={`http://localhost:5000/uploads/${item.product.product_image}`}
                       alt={item.product.product_name}
                       className="h-16 w-16 shrink-0 object-contain"
