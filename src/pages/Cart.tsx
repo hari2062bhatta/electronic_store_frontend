@@ -2,12 +2,36 @@
 import { useContext, useEffect, useState } from "react";
 import { cartContext } from "../context/CartProvider";
 import { useNavigate } from "react-router";
+import Api from "../config/api";
 const Cart = () => {
 const navigate=useNavigate()
   
-   const {removeCart,carts,updateQty}=useContext(cartContext)!
+   const {removeCart,carts,updateQty,loading}=useContext(cartContext)!
+   if(loading)return <h1>loading....</h1>
+   console.log(carts)
  
 
+
+const totalAmount=carts.reduce((total,cart)=>{return total + cart.items.reduce((sum,item)=>sum+item.qty*item.product.price,0)},0)
+console.log(totalAmount)
+const createOrder=async()=>{
+  try{
+        const response=await Api.post("/api/payment/createorder",{
+          carts:carts.map((cart)=>({
+            product:cart._id,
+            qty:cart.items[0].qty,
+            price:cart.items[0].product.price
+          })), 
+          totalAmount,
+        })
+       if(response.data.success){
+          navigate("/payment",{state:{data:response.data.data,totalAmount}})
+       }
+  }
+  catch(err:any){
+console.log(err.response)
+  }
+}
   
 
   // if (loading) return <p className="p-4 text-sm">Loading cart...</p>;
@@ -87,7 +111,9 @@ const navigate=useNavigate()
 
               <div className="my-3 border-t" />
 
-              <button className="w-full rounded bg-orange-500 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+              <button
+              onClick={createOrder}
+              className="w-full rounded bg-orange-500 py-2 text-sm font-semibold text-white hover:bg-orange-600">
                 Proceed to Checkout
               </button>
             </div>

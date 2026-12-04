@@ -14,6 +14,9 @@ import ProtectedRoutes from "./components/ProtectedRoutes";
 import Admin from "./pages/Admin";
 import Accountant from "./pages/Accountant";
 import Manager from "./pages/Manager";
+import Payment from "./payment/Payment";
+import Success from "./payment/Success";
+import Failure from "./payment/Failer";
 
 const App = () => {
   return (
@@ -31,6 +34,10 @@ const App = () => {
         <Route path="/productdetails/:id" element={<ProductDetails/>}/>
         <Route path="/cart" element={<Cart />}></Route>
         <Route path="/addProduct" element={<AddProduct />} />
+        <Route path="/chat" element={<Chat />} />
+        <Route path="/payment" element={<Payment/>}/>
+        <Route path="/success" element={<Success/>}/>
+        <Route path="/failure" element={<Failure/>}/>
         <Route
           path="/admin"
           element={
@@ -56,7 +63,7 @@ const App = () => {
             </ProtectedRoutes>
           }
         ></Route>
-        <Route path="/chat" element={<Chat />} />
+        
       </Routes>
     </div>
   );

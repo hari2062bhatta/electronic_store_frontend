@@ -10,6 +10,8 @@ interface CartContextTypes{
     removeCart:(id:string)=>Promise<void>
     updateQty:(id:string,type:string)=>Promise<void>
     addToCart:(id:string)=>Promise<void>
+    removeAllCarts:()=>Promise<void>
+    loading:boolean
 }
 export const cartContext = createContext<CartContextTypes | undefined >(
   undefined,
@@ -18,16 +20,20 @@ export const cartContext = createContext<CartContextTypes | undefined >(
 
 const CartPovider = ({ children }: { children: ReactNode }) => {
   const [carts, setCarts] = useState<ICart[]>([]);
+  const [loading,setLoading]=useState(true)
   const number = 10;
   useEffect(() => {
     getCarts();
   }, []);
   const getCarts = async () => {
     try {
+      setLoading(true)
       const response = await Api.get<CartApiResponse>("/api/cart/viewcart/");
       setCarts(response.data.data);
-    } catch (err) {
-      console.log(err);
+      console.log(carts)
+      setLoading(false)
+    } catch (err:any) {
+      console.log(err.response);
     }
  
   };
@@ -73,8 +79,18 @@ const removeCart=async(_id:string)=>{
         }
       }
   }
+
+  const removeAllCarts=async()=>{
+    try{
+      const response=await Api.delete("/api/cart/deleteallcarts")
+      getCarts()
+    }
+    catch(err){
+console.log(err)
+    }
+  }
   return (
-    <cartContext.Provider value={{ number, carts,getCarts,removeCart ,updateQty,addToCart}}>
+    <cartContext.Provider value={{ number, loading,carts,getCarts,removeAllCarts,removeCart ,updateQty,addToCart}}>
       {children}
     </cartContext.Provider>
   );

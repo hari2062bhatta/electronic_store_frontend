@@ -12,15 +12,15 @@ const Navbar = () => {
 
     const { carts } = useContext(cartContext)!;
     const { user, logout } = useContext(authContext)!;
-
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const navigate = useNavigate();
 
-    const totalCarts = carts.reduce(
-        (total, cart) => total + cart.items[0].qty,
-        0
-    );
-
+   const totalCarts = carts.reduce((total, cart) => {
+  return (
+    total +
+    cart.items.reduce((sum, item) => sum + item.qty, 0)
+  );
+}, 0);
     const navLinks = [
         { name: "Home", path: "/" },
         ...(user?.role==="admin"?[{name:"Admin",path:"/admin"},{name:"Account",path:"/account"},{name:"Manager",path:"/manager"}]:[]),
